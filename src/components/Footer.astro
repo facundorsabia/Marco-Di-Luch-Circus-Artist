@@ -1,0 +1,535 @@
+---
+import { ui, type SupportedLocale } from '../i18n/ui';
+import { Mail, Phone, MapPin, Globe2, ArrowRight } from 'lucide-react';
+
+interface Props {
+  lang: SupportedLocale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].footer;
+---
+
+<footer class="footer-master-section">
+  <!-- Orbital Circles Background (Matches Image 4) -->
+  <div class="footer-orbital-bg ring-1"></div>
+  <div class="footer-orbital-bg ring-2"></div>
+  <div class="footer-red-orb"></div>
+
+  <div class="container footer-container">
+    <!-- Main Top Content Row -->
+    <div class="footer-main-grid">
+      <!-- Left Column: Brand & Bio -->
+      <div class="footer-brand-column">
+        <div class="footer-brand-title">
+          <div class="brand-orb-dot"></div>
+          <span class="brand-big-name">MARCO DI LUCH</span>
+        </div>
+        <span class="brand-sub-spec">CIRCUS ARTIST & PERFORMER</span>
+        <p class="brand-credo-text">
+          Aerialist. Acrobat. Performer.<br />
+          I create moments that defy gravity<br />
+          and leave a lasting impression.
+        </p>
+      </div>
+
+      <!-- Center Column: 2-Column Dotted Navigation -->
+      <div class="footer-nav-column">
+        <div class="nav-sub-col">
+          <a href="#home" class="dotted-nav-link">
+            <span class="nav-dot">•</span>
+            <span>ABOUT</span>
+          </a>
+          <a href="#experience" class="dotted-nav-link">
+            <span class="nav-dot">•</span>
+            <span>EXPERIENCE</span>
+          </a>
+          <a href="#skills" class="dotted-nav-link">
+            <span class="nav-dot">•</span>
+            <span>DISCIPLINES</span>
+          </a>
+        </div>
+
+        <div class="nav-sub-col">
+          <a href="#videos" class="dotted-nav-link">
+            <span class="nav-dot">•</span>
+            <span>VIDEOS</span>
+          </a>
+          <a href="#gallery" class="dotted-nav-link">
+            <span class="nav-dot">•</span>
+            <span>GALLERY</span>
+          </a>
+          <a href="#contact" class="dotted-nav-link">
+            <span class="nav-dot">•</span>
+            <span>CONTACT</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Direct Info & Book Button -->
+      <div class="footer-direct-column">
+        <span class="direct-tag-red">LET’S CREATE SOMETHING EXTRAORDINARY</span>
+
+        <div class="direct-info-rows">
+          <div class="info-line-item">
+            <div class="info-circle-icon">
+              <Mail size={14} />
+            </div>
+            <div class="info-content-box">
+              <span class="info-type">EMAIL</span>
+              <a href="mailto:marcodiluch@gmail.com" class="info-link">marcodiluch@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="info-line-item">
+            <div class="info-circle-icon">
+              <Phone size={14} />
+            </div>
+            <div class="info-content-box">
+              <span class="info-type">PHONE / WHATSAPP</span>
+              <a href="https://wa.me/34657193633" target="_blank" rel="noopener noreferrer" class="info-link">+34 657 193 633</a>
+            </div>
+          </div>
+
+          <div class="info-line-item">
+            <div class="info-circle-icon">
+              <MapPin size={14} />
+            </div>
+            <div class="info-content-box">
+              <span class="info-type">BASED</span>
+              <span class="info-val">International • Available Worldwide</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn-book-marco-footer">
+          <span>BOOK MARCO</span>
+          <ArrowRight size={14} />
+        </a>
+      </div>
+    </div>
+
+    <!-- Middle Divider Row: Availability, Socials & Quote -->
+    <div class="footer-mid-row">
+      <!-- Worldwide Availability -->
+      <div class="mid-col-availability">
+        <div class="globe-icon-circle">
+          <Globe2 size={18} />
+        </div>
+        <div class="availability-meta">
+          <span class="avail-tag">WORLDWIDE AVAILABILITY</span>
+          <span class="avail-main">4 LANGUAGES SPOKEN</span>
+          <span class="avail-langs">EN • IT • ES • FR</span>
+        </div>
+      </div>
+
+      <!-- Social Badges -->
+      <div class="mid-col-socials">
+        <span class="social-tag">FOLLOW MARCO</span>
+        <div class="social-circle-buttons">
+          <a href="https://www.instagram.com/marco.circo/" target="_blank" rel="noopener noreferrer" class="social-btn">IG</a>
+          <a href="https://www.youtube.com/channel/UCqH4_LzVkIXQVYF6i3sO6iw" target="_blank" rel="noopener noreferrer" class="social-btn">YT</a>
+          <a href="#videos" class="social-btn">V</a>
+          <a href="https://www.facebook.com/MarcoDiLuch" target="_blank" rel="noopener noreferrer" class="social-btn">FB</a>
+        </div>
+      </div>
+
+      <!-- Quotation with Red Vertical Bar -->
+      <div class="mid-col-quote">
+        <div class="quote-vertical-neon"></div>
+        <p class="footer-quote-text">
+          “Gravity is not a limitation,<br />
+          it’s my medium.”
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright & Credit -->
+    <div class="footer-bottom-bar">
+      <span class="footer-copy-text">
+        &copy; 2024–2026 Marco Di Luch. All rights reserved.
+      </span>
+      <span class="footer-dev-credit">
+        Designed and Developed by <a href="https://www.devfacurodriguez.com" target="_blank" rel="noopener noreferrer">Dev Facu Rodriguez</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-master-section {
+    position: relative;
+    background: #020306;
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Orbital Concentric Backgrounds (Image 4) */
+  .footer-orbital-bg {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ring-1 {
+    width: 700px;
+    height: 700px;
+    top: -150px;
+    left: 15%;
+  }
+
+  .ring-2 {
+    width: 460px;
+    height: 460px;
+    top: -30px;
+    left: 23%;
+  }
+
+  .footer-red-orb {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-crimson);
+    box-shadow: 0 0 20px var(--accent-crimson), 0 0 40px var(--accent-crimson);
+    top: 60px;
+    left: 6%;
+  }
+
+  .footer-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  /* Main Grid */
+  .footer-main-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1.1fr 1.2fr;
+    gap: 3.5rem;
+    align-items: flex-start;
+  }
+
+  /* Brand Column */
+  .footer-brand-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-brand-title {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .brand-orb-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-crimson);
+    box-shadow: 0 0 10px var(--accent-crimson);
+  }
+
+  .brand-big-name {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  .brand-sub-spec {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--text-muted);
+    padding-left: 1.15rem;
+  }
+
+  .brand-credo-text {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    margin-top: 1.25rem;
+  }
+
+  /* 2-Column Dotted Navigation */
+  .footer-nav-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding-top: 0.5rem;
+  }
+
+  .nav-sub-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .dotted-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+  }
+
+  .dotted-nav-link:hover {
+    color: #ffffff;
+  }
+
+  .nav-dot {
+    color: var(--accent-crimson);
+    font-size: 1.1rem;
+    line-height: 0;
+  }
+
+  /* Right Direct Column */
+  .footer-direct-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .direct-tag-red {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--accent-crimson);
+  }
+
+  .direct-info-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .info-line-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .info-circle-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+
+  .info-content-box {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .info-type {
+    font-family: var(--font-ui);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+  }
+
+  .info-link, .info-val {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+  }
+
+  .info-link:hover {
+    color: var(--accent-crimson);
+  }
+
+  .btn-book-marco-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 1.6rem;
+    border: 1px solid rgba(255, 30, 39, 0.6);
+    border-radius: var(--radius-full);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #ffffff;
+    width: fit-content;
+    box-shadow: 0 0 20px rgba(255, 30, 39, 0.25);
+    transition: all 0.25s ease;
+  }
+
+  .btn-book-marco-footer:hover {
+    background: var(--accent-crimson);
+    box-shadow: 0 0 35px rgba(255, 30, 39, 0.6);
+    transform: translateY(-2px);
+  }
+
+  /* Mid Row (Image 4) */
+  .footer-mid-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr;
+    gap: 3.5rem;
+    align-items: center;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .mid-col-availability {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+  }
+
+  .globe-icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .availability-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .avail-tag {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--accent-crimson);
+  }
+
+  .avail-main {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+  }
+
+  .avail-langs {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .mid-col-socials {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .social-tag {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--accent-crimson);
+  }
+
+  .social-circle-buttons {
+    display: flex;
+    gap: 0.65rem;
+  }
+
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #ffffff;
+    transition: all 0.2s ease;
+  }
+
+  .social-btn:hover {
+    border-color: var(--accent-crimson);
+    background: var(--accent-crimson);
+    box-shadow: 0 0 15px rgba(255, 30, 39, 0.5);
+  }
+
+  .mid-col-quote {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .quote-vertical-neon {
+    width: 3px;
+    height: 48px;
+    background: var(--accent-crimson);
+    box-shadow: 0 0 12px var(--accent-crimson);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .footer-quote-text {
+    font-family: var(--font-ui);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  /* Bottom Copyright */
+  .footer-bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-dev-credit a {
+    color: var(--accent-crimson);
+    font-weight: 600;
+  }
+
+  @media (max-width: 1024px) {
+    .footer-main-grid, .footer-mid-row {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,193 @@
+---
+import { ui, defaultLocale, locales, type SupportedLocale } from '../i18n/ui';
+import '../styles/global.css';
+import SmoothScroll from '../components/SmoothScroll';
+import WhatsAppButton from '../components/WhatsAppButton';
+import SideRails from '../components/SideRails.astro';
+
+interface Props {
+  lang: SupportedLocale;
+  title?: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+
+const siteUrl = 'https://marcodiluch.com';
+const currentPath = lang === 'en' ? '' : `/${lang}`;
+const canonicalUrl = `${siteUrl}${currentPath}`;
+const pageTitle = title || (lang === 'en' 
+  ? 'Marco Di Luch | International Circus Artist & Aerialist' 
+  : lang === 'es'
+  ? 'Marco Di Luch | Artista de Circo Internacional & Acróbata Aéreo'
+  : lang === 'fr'
+  ? 'Marco Di Luch | Artiste de Cirque International & Acrobate Aérien'
+  : 'Marco Di Luch | Artista de Circo Internacional & Acrobata Aéreo');
+
+const pageDescription = description || ui[lang].hero.description;
+const ogImage = `${siteUrl}/img/hero.jpg`;
+
+// JSON-LD Structured Data
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Marco Di Luch',
+      jobTitle: 'International Circus Artist & Aerialist',
+      description: pageDescription,
+      url: siteUrl,
+      image: ogImage,
+      email: 'marcodiluch@gmail.com',
+      knowsLanguage: ['en', 'es', 'fr', 'pt'],
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: 'Circus Aerialist, Flying Trapeze Artist & Aerial Coach',
+        occupationalCategory: '27-2021.00',
+        skills: 'Aerial Pole, Aerial Straps, Corde Lisse, Flying Trapeze, Fire Staff, Acro Duo',
+      },
+      sameAs: [
+        'https://www.instagram.com/marco.circo/',
+        'https://www.youtube.com/channel/UCqH4_LzVkIXQVYF6i3sO6iw',
+        'https://www.facebook.com/MarcoDiLuch',
+      ],
+      performerIn: [
+        {
+          '@type': 'Event',
+          name: 'Creactive by Cirque du Soleil',
+          location: { '@type': 'Place', name: 'France' },
+        },
+        {
+          '@type': 'Event',
+          name: 'Cirque Mondial Tour',
+          location: { '@type': 'Place', name: 'France' },
+        },
+        {
+          '@type': 'Event',
+          name: 'ALAR Dinner Show',
+          location: { '@type': 'Place', name: 'Greece' },
+        },
+      ],
+    },
+    {
+      '@type': 'PerformingGroup',
+      '@id': `${siteUrl}/#group`,
+      name: 'Marco Di Luch Circus Arts',
+      genre: 'Contemporary Circus, Aerial Arts, Dinner Show Entertainment',
+      member: { '@id': `${siteUrl}/#person` },
+    },
+    {
+      '@type': 'VideoObject',
+      name: 'Marco Di Luch - Aerial Pole Showreel',
+      description: 'Dynamic aerial pole choreography and extreme aerial strength performance.',
+      thumbnailUrl: `${siteUrl}/img/Aerial%20Pole.png`,
+      uploadDate: '2024-01-01',
+      embedUrl: 'https://geo.dailymotion.com/player.html?video=x9uqu12',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta
+      name="keywords"
+      content="Marco Di Luch, Circus Artist, Aerial Pole, Aerial Straps, Corde Lisse, Flying Trapeze, Cirque du Soleil, Circus Coach, Fire Performer, Acro Duo, International Circus, Circus Booking"
+    />
+    <meta name="author" content="Marco Di Luch" />
+
+    <!-- Canonical & Alternate Hreflang URLs -->
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="es" href={`${siteUrl}/es`} />
+    <link rel="alternate" hreflang="fr" href={`${siteUrl}/fr`} />
+    <link rel="alternate" hreflang="pt" href={`${siteUrl}/pt`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+
+    <!-- OpenGraph Social Metadata -->
+    <meta property="og:site_name" content="Marco Di Luch Circus Artist" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : lang === 'es' ? 'es_ES' : lang === 'fr' ? 'fr_FR' : 'pt_BR'} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- GEO Meta Tags for International Booking -->
+    <meta name="geo.region" content="EU" />
+    <meta name="geo.placename" content="European Union" />
+    <meta name="target" content="all" />
+    <meta name="coverage" content="Worldwide" />
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+
+    <!-- Preload Hero Asset -->
+    <link rel="preload" as="image" href="/img/hero.jpg" fetchpriority="high" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Client-side Locale Auto-Detection (runs fast on root page only) -->
+    {lang === 'en' && (
+      <script is:inline>
+        (function() {
+          try {
+            // If user has already visited and explicitly picked a preference, respect it
+            const saved = localStorage.getItem('preferred_locale');
+            if (saved && saved !== 'en') {
+              if (window.location.pathname === '/' || window.location.pathname === '') {
+                window.location.replace('/' + saved);
+                return;
+              }
+            }
+            
+            // Otherwise, if first time visit to root, check browser language
+            if (!saved && (window.location.pathname === '/' || window.location.pathname === '')) {
+              const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+              if (navLang.startsWith('es')) {
+                window.location.replace('/es');
+              } else if (navLang.startsWith('fr')) {
+                window.location.replace('/fr');
+              } else if (navLang.startsWith('pt')) {
+                window.location.replace('/pt');
+              }
+            }
+          } catch(e) {
+            // Silently fallback to English
+          }
+        })();
+      </script>
+    )}
+  </head>
+  <body>
+    <!-- Smooth Inertial Scrolling -->
+    <SmoothScroll client:load />
+
+    <!-- Editorial Side Rails (Progress & Navigation) -->
+    <SideRails />
+
+    <!-- Slot for Page Content -->
+    <slot />
+
+    <!-- Floating WhatsApp Direct Chat -->
+    <WhatsAppButton client:idle lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,82 @@
+/* Design System Tokens - Marco Di Luch Portfolio (Awwwards Edition) */
+:root {
+  /* Color Palette - Obsidian Abyss & Crimson Neon */
+  --bg-black: #020305;
+  --bg-primary: #04060a;
+  --bg-secondary: #07090f;
+  --bg-tertiary: #0c0f17;
+  --bg-card: rgba(11, 14, 22, 0.72);
+  --bg-card-hover: rgba(18, 22, 34, 0.88);
+  --bg-glass: rgba(7, 9, 15, 0.82);
+
+  /* Primary Neon Accent - Crimson */
+  --accent-crimson: #ff1e27;
+  --accent-crimson-bright: #ff3344;
+  --accent-crimson-hover: #ff4757;
+  --accent-crimson-glow: rgba(255, 30, 39, 0.45);
+  --accent-crimson-subtle: rgba(255, 30, 39, 0.12);
+
+  /* Atmospheric Stage Glows (Purple / Blue / Red) */
+  --accent-purple-glow: rgba(120, 50, 190, 0.22);
+  --accent-blue-glow: rgba(40, 80, 210, 0.18);
+
+  /* Text & Foreground */
+  --text-primary: #ffffff;
+  --text-secondary: #8f9cae;
+  --text-muted: #536274;
+  --text-inverse: #020305;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.14);
+  --border-crimson: rgba(255, 30, 39, 0.45);
+  --border-crimson-bright: #ff1e27;
+
+  /* Shadows & Glows */
+  --glow-crimson-sm: 0 0 18px rgba(255, 30, 39, 0.4);
+  --glow-crimson-lg: 0 0 45px rgba(255, 30, 39, 0.6);
+  --glow-crimson-spread: 0 10px 40px -5px rgba(255, 30, 39, 0.5);
+  --shadow-card: 0 25px 50px -15px rgba(0, 0, 0, 0.9);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --font-display: 'Bebas Neue', -apple-system, sans-serif;
+  --font-ui: 'Space Grotesk', -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Fluid Typography */
+  --text-xs: clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
+  --text-sm: clamp(0.82rem, 0.78rem + 0.25vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --text-lg: clamp(1.1rem, 1.02rem + 0.35vw, 1.22rem);
+  --text-xl: clamp(1.35rem, 1.25rem + 0.5vw, 1.65rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1vw, 2.35rem);
+  --text-3xl: clamp(2.4rem, 2rem + 1.6vw, 3.4rem);
+  --text-4xl: clamp(3.2rem, 2.6rem + 2.5vw, 4.8rem);
+  --text-5xl: clamp(4.2rem, 3.4rem + 3.8vw, 6.8rem);
+  --text-display: clamp(4.8rem, 3.8rem + 5vw, 9.5rem);
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 0.2s;
+  --duration-normal: 0.35s;
+  --duration-slow: 0.75s;
+}

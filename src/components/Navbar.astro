@@ -1,0 +1,279 @@
+---
+import { ui, type SupportedLocale } from '../i18n/ui';
+import LanguagePicker from './LanguagePicker';
+
+interface Props {
+  lang: SupportedLocale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].nav;
+---
+
+<header class="navbar-header" id="main-navbar">
+  <div class="navbar-container">
+    <!-- Brand Logo -->
+    <a href="#home" class="navbar-brand">
+      <div class="brand-top-row">
+        <span class="brand-red-dot"></span>
+        <span class="brand-name">MARCO DI LUCH</span>
+      </div>
+      <span class="brand-sub">CIRCUS ARTIST & PERFORMER</span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="nav-links-desktop">
+      <a href="#home" class="nav-link">ABOUT</a>
+      <a href="#skills" class="nav-link">ACTS</a>
+      <a href="#experience" class="nav-link">EXPERIENCE</a>
+      <a href="#videos" class="nav-link">VIDEOS</a>
+      <a href="#gallery" class="nav-link">GALLERY</a>
+      <a href="#contact" class="nav-link contact-link">CONTACT</a>
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="navbar-actions">
+      <LanguagePicker client:load currentLang={lang} />
+
+      <!-- Circular Hamburger Button -->
+      <button class="menu-circle-btn" id="mobile-menu-toggle" aria-label="Toggle Menu">
+        <div class="hamburger-inner">
+          <span class="hb-bar"></span>
+          <span class="hb-bar"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div class="mobile-menu-drawer" id="mobile-menu-drawer">
+    <div class="mobile-menu-content">
+      <nav class="mobile-nav-links">
+        <a href="#home" class="mobile-nav-link">ABOUT</a>
+        <a href="#skills" class="mobile-nav-link">ACTS</a>
+        <a href="#experience" class="mobile-nav-link">EXPERIENCE</a>
+        <a href="#videos" class="mobile-nav-link">VIDEOS</a>
+        <a href="#gallery" class="mobile-nav-link">GALLERY</a>
+        <a href="#contact" class="mobile-nav-link contact-highlight">CONTACT</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .navbar-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 995;
+    padding: 1.5rem 0;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .navbar-header.scrolled {
+    padding: 1rem 0;
+    background: rgba(4, 6, 10, 0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  }
+
+  .navbar-container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Brand */
+  .navbar-brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    gap: 3px;
+  }
+
+  .brand-top-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .brand-red-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-crimson);
+    box-shadow: 0 0 10px var(--accent-crimson), 0 0 20px var(--accent-crimson);
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  .brand-sub {
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--text-muted);
+    padding-left: 1rem;
+  }
+
+  /* Navigation Links */
+  .nav-links-desktop {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+  }
+
+  .nav-link {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+    position: relative;
+    padding: 0.25rem 0;
+  }
+
+  .nav-link:hover {
+    color: #ffffff;
+  }
+
+  .nav-link.contact-link {
+    color: var(--text-primary);
+  }
+
+  .nav-link.contact-link:hover {
+    color: var(--accent-crimson);
+  }
+
+  /* Right Controls */
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .menu-circle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .menu-circle-btn:hover {
+    border-color: var(--accent-crimson);
+    background: rgba(255, 30, 39, 0.1);
+    box-shadow: 0 0 15px rgba(255, 30, 39, 0.3);
+  }
+
+  .hamburger-inner {
+    width: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hb-bar {
+    width: 100%;
+    height: 1.5px;
+    background: #ffffff;
+    border-radius: 1px;
+    transition: all 0.25s ease;
+  }
+
+  /* Mobile Drawer */
+  .mobile-menu-drawer {
+    display: none;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: rgba(5, 7, 12, 0.98);
+    backdrop-filter: blur(25px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2.5rem 2rem;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-menu-drawer.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .mobile-nav-link {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link.contact-highlight {
+    color: var(--accent-crimson);
+  }
+
+  @media (max-width: 992px) {
+    .nav-links-desktop {
+      display: none;
+    }
+    .mobile-menu-drawer {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  // Navbar scroll background change
+  const navbar = document.getElementById('main-navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      navbar?.classList.add('scrolled');
+    } else {
+      navbar?.classList.remove('scrolled');
+    }
+  }, { passive: true });
+
+  // Mobile drawer toggle
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-menu-drawer');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  toggleBtn?.addEventListener('click', () => {
+    drawer?.classList.toggle('open');
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      drawer?.classList.remove('open');
+    });
+  });
+</script>

@@ -1,0 +1,211 @@
+---
+// SideRails.astro - Left & Right edge rails seen in the reference mockups
+---
+
+<div class="side-rail side-rail-left" id="side-rail-left">
+  <!-- Section Counter Indicator -->
+  <div class="rail-counter-box">
+    <span class="rail-current-idx" id="rail-section-num">01</span>
+    <span class="rail-total-idx">05</span>
+  </div>
+
+  <!-- Vertical Progress Bar -->
+  <div class="rail-progress-track">
+    <div class="rail-progress-dot" id="rail-progress-dot"></div>
+    <div class="rail-progress-pip" id="rail-progress-pip"></div>
+  </div>
+
+  <!-- Scroll to Explore Hint -->
+  <div class="rail-scroll-indicator">
+    <span class="rail-scroll-text">SCROLL<br/>TO EXPLORE</span>
+    <div class="rail-mouse-icon">
+      <div class="rail-mouse-wheel"></div>
+    </div>
+  </div>
+</div>
+
+<div class="side-rail side-rail-right">
+  <div class="rail-social-stack">
+    <a href="https://www.instagram.com/marco.circo/" target="_blank" rel="noopener noreferrer" class="rail-social-link">IG</a>
+    <a href="https://www.youtube.com/channel/UCqH4_LzVkIXQVYF6i3sO6iw" target="_blank" rel="noopener noreferrer" class="rail-social-link">YT</a>
+    <a href="#videos" class="rail-social-link">V</a>
+    <a href="https://www.facebook.com/MarcoDiLuch" target="_blank" rel="noopener noreferrer" class="rail-social-link">FB</a>
+  </div>
+</div>
+
+<style>
+  .side-rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7rem 0 2.5rem 0;
+    pointer-events: none;
+  }
+
+  .side-rail-left {
+    left: 1.5rem;
+  }
+
+  .side-rail-right {
+    right: 1.5rem;
+    justify-content: center;
+  }
+
+  .rail-counter-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .rail-current-idx {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+  }
+
+  .rail-total-idx {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .rail-progress-track {
+    position: relative;
+    width: 1px;
+    height: 140px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .rail-progress-dot {
+    position: absolute;
+    top: 0;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .rail-progress-pip {
+    position: absolute;
+    top: 20%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-crimson);
+    box-shadow: 0 0 10px var(--accent-crimson);
+    transition: top 0.2s ease-out;
+  }
+
+  .rail-scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .rail-scroll-text {
+    font-family: var(--font-ui);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .rail-mouse-icon {
+    width: 16px;
+    height: 26px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    padding-top: 4px;
+  }
+
+  .rail-mouse-wheel {
+    width: 2px;
+    height: 5px;
+    background: var(--accent-crimson);
+    border-radius: 1px;
+    box-shadow: 0 0 6px var(--accent-crimson);
+    animation: mouseWheel 1.5s infinite;
+  }
+
+  @keyframes mouseWheel {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(6px); opacity: 0.3; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  .rail-social-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    pointer-events: auto;
+  }
+
+  .rail-social-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .rail-social-link:hover {
+    color: var(--accent-crimson);
+    transform: translateX(-2px);
+  }
+
+  @media (max-width: 1200px) {
+    .side-rail {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Section Tracking for Left Rail
+  const sections = ['home', 'videos', 'gallery', 'experience', 'contact'];
+  const numElem = document.getElementById('rail-section-num');
+  const pipElem = document.getElementById('rail-progress-pip');
+
+  window.addEventListener('scroll', () => {
+    const scrollPosition = window.scrollY + window.innerHeight / 3;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = Math.min(Math.max(window.scrollY / (docHeight || 1), 0), 1);
+
+    if (pipElem) {
+      pipElem.style.top = `${progress * 90}%`;
+    }
+
+    sections.forEach((id, index) => {
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.offsetTop;
+        const height = el.offsetHeight;
+        if (scrollPosition >= top && scrollPosition < top + height) {
+          if (numElem) {
+            numElem.textContent = `0${index + 1}`;
+          }
+        }
+      }
+    });
+  }, { passive: true });
+</script>

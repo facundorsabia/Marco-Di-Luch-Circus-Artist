@@ -1,0 +1,371 @@
+---
+import { ui, type SupportedLocale } from '../i18n/ui';
+import ContactForm from './ContactForm';
+import { Mail, MessageCircle, Youtube, Sparkles } from 'lucide-react';
+
+interface Props {
+  lang: SupportedLocale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+
+const whatsappUrl = `https://wa.me/34657193633?text=${encodeURIComponent(t.whatsAppMsg)}`;
+---
+
+<section class="section contact-master-section" id="contact">
+  <!-- Orbital Rings & Neon Glows Backdrop -->
+  <div class="contact-orbital-ring ring-outer"></div>
+  <div class="contact-orbital-ring ring-inner"></div>
+  <div class="contact-stage-glow"></div>
+
+  <div class="container contact-container">
+    <div class="contact-main-grid">
+      <!-- Left Column: Typography, Details & Center Performer Visual -->
+      <div class="contact-left-content">
+        <span class="contact-red-tag">BOOK MARCO DI LUCH</span>
+
+        <h2 class="contact-giant-title">
+          <span>LET’S CREATE</span>
+          <span>SOMETHING</span>
+          <span>UNFORGETTABLE</span>
+        </h2>
+
+        <p class="contact-sub-editorial">
+          Available for international touring, circus companies, cabaret shows, television productions and private galas.
+        </p>
+
+        <!-- Direct Contact List with Red Circular Icons -->
+        <div class="direct-contact-stack">
+          <!-- Email Primary -->
+          <a href="mailto:marcodiluch@gmail.com" class="direct-contact-row">
+            <div class="contact-icon-circle">
+              <Mail size={16} />
+            </div>
+            <div class="contact-row-text">
+              <span class="row-val">marcodiluch@gmail.com</span>
+            </div>
+          </a>
+
+          <!-- Email Secondary -->
+          <a href="mailto:trapesiando@hotmail.com" class="direct-contact-row">
+            <div class="contact-icon-circle">
+              <Mail size={16} />
+            </div>
+            <div class="contact-row-text">
+              <span class="row-val">trapesiando@hotmail.com</span>
+            </div>
+          </a>
+
+          <!-- WhatsApp Booking Direct -->
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="direct-contact-row">
+            <div class="contact-icon-circle">
+              <MessageCircle size={16} />
+            </div>
+            <div class="contact-row-text">
+              <span class="row-label-red">WHATSAPP BOOKING</span>
+              <span class="row-val">+34 657 193 633</span>
+            </div>
+          </a>
+
+          <!-- YouTube Channel -->
+          <a href="https://www.youtube.com/channel/UCqH4_LzVkIXQVYF6i3sO6iw" target="_blank" rel="noopener noreferrer" class="direct-contact-row">
+            <div class="contact-icon-circle">
+              <Youtube size={16} />
+            </div>
+            <div class="contact-row-text">
+              <span class="row-label-red">YOUTUBE CHANNEL</span>
+              <span class="row-sub">watch performances & highlights</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Center Performer in Aerial Straps with Neon Pillars -->
+      <div class="contact-center-visual">
+        <div class="neon-pillar contact-tube-left"></div>
+        <div class="contact-img-wrap">
+          <img
+            src="/img/Straps.png"
+            alt="Marco Di Luch Aerialist Booking"
+            class="contact-performer-img"
+            loading="lazy"
+          />
+        </div>
+        <div class="neon-pillar contact-tube-right"></div>
+      </div>
+
+      <!-- Right Column: Interactive Booking Glass Form -->
+      <div class="contact-right-form">
+        <ContactForm client:visible lang={lang} />
+      </div>
+    </div>
+
+    <!-- Producers Bar Bottom (Matches Image 3) -->
+    <div class="contact-producers-bar">
+      <span class="producers-tag">TRUSTED BY WORLD-CLASS PRODUCERS</span>
+      <div class="producers-logo-list">
+        <span class="producer-item">CIRQUE DU SOLEIL</span>
+        <span class="producer-item">CLUB MED RESORTS</span>
+        <span class="producer-item">CIRQUE MONDIAL</span>
+        <span class="producer-item">SANDAVIVA PARK</span>
+        <span class="producer-item">CIRCO ESPAÑOL</span>
+        <span class="producer-item">CIRQUE ACHILLE ZAVATTA</span>
+        <span class="producer-item">AL AR DINNER SHOW</span>
+        <span class="producer-item">CABARET EDITION</span>
+        <span class="producer-item">& MORE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-master-section {
+    position: relative;
+    background: var(--bg-primary);
+    padding-top: 6rem;
+    padding-bottom: 5rem;
+    overflow: hidden;
+  }
+
+  .contact-stage-glow {
+    position: absolute;
+    top: 20%;
+    left: 30%;
+    width: 50vw;
+    height: 50vh;
+    background: radial-gradient(ellipse, rgba(120, 50, 190, 0.2) 0%, rgba(255, 30, 39, 0.08) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(60px);
+  }
+
+  .contact-orbital-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ring-outer {
+    width: 680px;
+    height: 680px;
+    top: 10%;
+    left: 20%;
+  }
+
+  .ring-inner {
+    width: 440px;
+    height: 440px;
+    top: 25%;
+    left: 28%;
+  }
+
+  .contact-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  .contact-main-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr 1.25fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  /* Left Column */
+  .contact-left-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    z-index: 2;
+  }
+
+  .contact-red-tag {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--accent-crimson);
+  }
+
+  .contact-giant-title {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(3.2rem, 5.5vw, 5.2rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+  }
+
+  .contact-sub-editorial {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    max-width: 380px;
+  }
+
+  .direct-contact-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .direct-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  .direct-contact-row:hover {
+    transform: translateX(4px);
+  }
+
+  .contact-icon-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 30, 39, 0.45);
+    background: rgba(255, 30, 39, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-crimson);
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+  }
+
+  .direct-contact-row:hover .contact-icon-circle {
+    background: var(--accent-crimson);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 30, 39, 0.5);
+  }
+
+  .contact-row-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .row-label-red {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--accent-crimson);
+  }
+
+  .row-val {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+  }
+
+  .row-sub {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* Center Visual */
+  .contact-center-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 480px;
+  }
+
+  .contact-tube-left {
+    left: 10%;
+    top: 5%;
+    bottom: 5%;
+    z-index: 1;
+  }
+
+  .contact-tube-right {
+    right: 10%;
+    top: 5%;
+    bottom: 5%;
+    z-index: 1;
+  }
+
+  .contact-img-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .contact-performer-img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9));
+  }
+
+  /* Right Form */
+  .contact-right-form {
+    z-index: 2;
+  }
+
+  /* Bottom Producers */
+  .contact-producers-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .producers-tag {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--accent-crimson);
+  }
+
+  .producers-logo-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem 2.5rem;
+  }
+
+  .producer-item {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+
+  .producer-item:hover {
+    color: #ffffff;
+  }
+
+  @media (max-width: 1100px) {
+    .contact-main-grid {
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+    }
+    .contact-center-visual {
+      display: none;
+    }
+  }
+</style>

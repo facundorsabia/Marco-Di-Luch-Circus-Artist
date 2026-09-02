@@ -1,0 +1,298 @@
+export interface GalleryItem {
+  id: string;
+  src: string;
+  category: 'pole' | 'straps' | 'rope' | 'fire' | 'trapeze' | 'bathtub';
+  title: Record<'en' | 'es' | 'fr' | 'pt', string>;
+  alt: string;
+}
+
+export const galleryItems: GalleryItem[] = [
+  {
+    id: 'gal-1',
+    src: '/img/Gallery/gallery1.png',
+    category: 'pole',
+    title: {
+      en: 'Aerial Pole Suspension',
+      es: 'Suspensión en Aerial Pole',
+      fr: 'Suspension au Mât Aérien',
+      pt: 'Suspensão em Aerial Pole',
+    },
+    alt: 'Marco Di Luch Aerial Pole Act',
+  },
+  {
+    id: 'gal-2',
+    src: '/img/Gallery/gallery2.png',
+    category: 'straps',
+    title: {
+      en: 'Aerial Straps Extension',
+      es: 'Extensión en Correas Aéreas',
+      fr: 'Extension aux Sangles Aériennes',
+      pt: 'Extensão em Faixas Aéreas',
+    },
+    alt: 'Marco Di Luch Aerial Straps Performance',
+  },
+  {
+    id: 'gal-3',
+    src: '/img/Gallery/gallery3.png',
+    category: 'rope',
+    title: {
+      en: 'Corde Lisse Solo',
+      es: 'Solo en Cuerda Lisa',
+      fr: 'Solo Corde Lisse',
+      pt: 'Solo em Corda Lisa',
+    },
+    alt: 'Marco Di Luch Aerial Rope Solo',
+  },
+  {
+    id: 'gal-4',
+    src: '/img/Gallery/gallery4.png',
+    category: 'bathtub',
+    title: {
+      en: 'Straps Bathtub Act',
+      es: 'Acto de Straps en Bañera',
+      fr: 'Numéro Sangles Baignoire',
+      pt: 'Ato de Faixas na Banheira',
+    },
+    alt: 'Marco Di Luch Straps Bathtub Act',
+  },
+  {
+    id: 'gal-5',
+    src: '/img/Gallery/gallery5.png',
+    category: 'trapeze',
+    title: {
+      en: 'Flying Trapeze Catch',
+      es: 'Atrape en Trapecio Volante',
+      fr: 'Rattrapage au Grand Trapèze',
+      pt: 'Pegada no Trapézio Voador',
+    },
+    alt: 'Marco Di Luch Flying Trapeze',
+  },
+  {
+    id: 'gal-6',
+    src: '/img/Gallery/gallery6.png',
+    category: 'fire',
+    title: {
+      en: 'Fire Staff Manipulation',
+      es: 'Manipulación de Bastón de Fuego',
+      fr: 'Manipulation Bâton de Feu',
+      pt: 'Manipulação de Bastão de Fogo',
+    },
+    alt: 'Marco Di Luch Fire Performer',
+  },
+  {
+    id: 'gal-7',
+    src: '/img/Gallery/gallery7.png',
+    category: 'rope',
+    title: {
+      en: 'Aerial Rope Partnering Duo',
+      es: 'Dúo Acrobático en Cuerda',
+      fr: 'Duo Acrobatique à la Corde',
+      pt: 'Duo Acrobático em Corda',
+    },
+    alt: 'Marco Di Luch Aerial Rope Duo',
+  },
+  {
+    id: 'gal-8',
+    src: '/img/Gallery/gallery8.png',
+    category: 'bathtub',
+    title: {
+      en: 'Dinner Show Bathtub Act - Greece',
+      es: 'Acto de Bañera en Grecia',
+      fr: 'Spectacle Baignoire en Grèce',
+      pt: 'Show de Banheira na Grécia',
+    },
+    alt: 'Marco Di Luch Bathtub Dinner Show Greece',
+  },
+  {
+    id: 'gal-9',
+    src: '/img/Gallery/gallery9.png',
+    category: 'pole',
+    title: {
+      en: 'Aerial Pole Inverted Flag',
+      es: 'Bandera Invertida en Aerial Pole',
+      fr: 'Drapeau Inversé au Mât Aérien',
+      pt: 'Bandeira Invertida em Aerial Pole',
+    },
+    alt: 'Marco Di Luch Inverted Flag Aerial Pole',
+  },
+  {
+    id: 'gal-10',
+    src: '/img/Gallery/gallery10.png',
+    category: 'rope',
+    title: {
+      en: 'Rope Solo - Marbella Stage',
+      es: 'Solo de Cuerda en Marbella',
+      fr: 'Solo Corde à Marbella',
+      pt: 'Solo de Corda em Marbella',
+    },
+    alt: 'Marco Di Luch Rope Performer Marbella',
+  },
+  {
+    id: 'gal-11',
+    src: '/img/Gallery/gallery11.png',
+    category: 'straps',
+    title: {
+      en: 'Aerial Straps Power Planche',
+      es: 'Plancha de Fuerza en Straps',
+      fr: 'Planche de Force aux Sangles',
+      pt: 'Prancha de Força em Faixas',
+    },
+    alt: 'Marco Di Luch Power Planche Straps',
+  },
+  {
+    id: 'gal-12',
+    src: '/img/Gallery/gallery12.png',
+    category: 'rope',
+    title: {
+      en: 'Aerial Silks Drop',
+      es: 'Caída en Telas Aéreas',
+      fr: 'Chute au Tissu Aérien',
+      pt: 'Queda em Tecido Acrobático',
+    },
+    alt: 'Marco Di Luch Aerial Silks Drop',
+  },
+  {
+    id: 'gal-13',
+    src: '/img/Gallery/gallery13.png',
+    category: 'bathtub',
+    title: {
+      en: 'Straps Bathtub Illumination',
+      es: 'Iluminación Escénica en Bañera',
+      fr: 'Mise en Lumière Baignoire',
+      pt: 'Iluminação Cênica em Banheira',
+    },
+    alt: 'Marco Di Luch Straps Bathtub Act',
+  },
+  {
+    id: 'gal-14',
+    src: '/img/Gallery/gallery14.png',
+    category: 'fire',
+    title: {
+      en: 'Flame Arc Manipulation',
+      es: 'Arco de Fuego en Movimiento',
+      fr: 'Arbre de Flammes en Mouvement',
+      pt: 'Arco de Fogo em Movimento',
+    },
+    alt: 'Marco Di Luch Fire Performance',
+  },
+  {
+    id: 'gal-15',
+    src: '/img/Gallery/gallery15.png',
+    category: 'trapeze',
+    title: {
+      en: 'Grand Trapeze Layout',
+      es: 'Vuelo en Gran Trapecio',
+      fr: 'Grand Vol au Trapèze',
+      pt: 'Voo no Grande Trapézio',
+    },
+    alt: 'Marco Di Luch Grand Trapeze',
+  },
+  {
+    id: 'gal-16',
+    src: '/img/Gallery/gallery16.png',
+    category: 'bathtub',
+    title: {
+      en: 'Water Aerial Suspension',
+      es: 'Suspensión Aérea sobre Agua',
+      fr: 'Suspension Aérienne au-dessus de l’Eau',
+      pt: 'Suspensão Aérea sobre a Água',
+    },
+    alt: 'Marco Di Luch Water Aerial Act',
+  },
+  {
+    id: 'gal-17',
+    src: '/img/Gallery/gallery17.png',
+    category: 'pole',
+    title: {
+      en: 'Aerial Pole Spiral Roll',
+      es: 'Espiral en Aerial Pole',
+      fr: 'Spirale au Mât Aérien',
+      pt: 'Espiral em Aerial Pole',
+    },
+    alt: 'Marco Di Luch Aerial Pole Spiral',
+  },
+  {
+    id: 'gal-18',
+    src: '/img/Gallery/gallery18.png',
+    category: 'rope',
+    title: {
+      en: 'Vertical Rope Split',
+      es: 'Split Vertical en Cuerda',
+      fr: 'Grand Écart à la Corde',
+      pt: 'Espacate Vertical em Corda',
+    },
+    alt: 'Marco Di Luch Vertical Rope Split',
+  },
+  {
+    id: 'gal-19',
+    src: '/img/Gallery/gallery19.png',
+    category: 'rope',
+    title: {
+      en: 'Corde Lisse Static Pose',
+      es: 'Pose Estática en Cuerda Lisa',
+      fr: 'Pose Statique Corde Lisse',
+      pt: 'Pose Estática em Corda Lisa',
+    },
+    alt: 'Marco Di Luch Corde Lisse Pose',
+  },
+  {
+    id: 'gal-20',
+    src: '/img/Gallery/gallery20.png',
+    category: 'rope',
+    title: {
+      en: 'Duo Aerial Balance',
+      es: 'Equilibrio en Dúo Aéreo',
+      fr: 'Équilibre en Duo Aérien',
+      pt: 'Equilíbrio em Duo Aéreo',
+    },
+    alt: 'Marco Di Luch Duo Aerial Balance',
+  },
+  {
+    id: 'gal-21',
+    src: '/img/Gallery/gallery21.png',
+    category: 'straps',
+    title: {
+      en: 'Aerial Straps Inversion',
+      es: 'Inversión en Correas',
+      fr: 'Inversion aux Sangles',
+      pt: 'Inversão em Faixas',
+    },
+    alt: 'Marco Di Luch Straps Inversion',
+  },
+  {
+    id: 'gal-22',
+    src: '/img/Gallery/gallery22.png',
+    category: 'rope',
+    title: {
+      en: 'Corde Lisse Dynamic Climb',
+      es: 'Ascenso Dinámico en Cuerda',
+      fr: 'Montée Dynamique Corde',
+      pt: 'Subida Dinâmica em Corda',
+    },
+    alt: 'Marco Di Luch Corde Lisse Climb',
+  },
+  {
+    id: 'gal-23',
+    src: '/img/Gallery/gallery23.png',
+    category: 'rope',
+    title: {
+      en: 'Silks Cocoon Drop',
+      es: 'Caída en Capullo de Telas',
+      fr: 'Chute en Cocon de Tissu',
+      pt: 'Queda em Casulo de Tecido',
+    },
+    alt: 'Marco Di Luch Silks Drop',
+  },
+  {
+    id: 'gal-24',
+    src: '/img/Gallery/gallery24.png',
+    category: 'trapeze',
+    title: {
+      en: 'Flying Trapeze Pirouette',
+      es: 'Pirueta en Trapecio Volante',
+      fr: 'Pirouette au Trapèze Volant',
+      pt: 'Pirueto no Trapézio Voador',
+    },
+    alt: 'Marco Di Luch Trapeze Pirouette',
+  },
+];
