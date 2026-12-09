@@ -1,6 +1,15 @@
 (function ($) {
     "use strict";
 
+    // Asegurar que la página siempre cargue arriba al refrescar
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    window.addEventListener('load', function () {
+        window.scrollTo(0, 0);
+    });
+
     // loader
     var loader = function () {
         setTimeout(function () {
@@ -16,57 +25,38 @@
   const modal = document.getElementById("videoModal");
   const closeBtn = document.getElementsByClassName("close")[0];
 
-  /* Muestra el modal cuando la página carga*/
+  /* Muestra el modal cuando la página carga y deshabilita el scroll */
     if (!modal) return;
-    modal.style.display = "block";
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
-    //Stop Video reproduction
-    const stopVideoModal = () => {
-      const videoContainer = document.getElementById('videoModal');
-      const iframe = videoContainer.querySelector('iframe');
-      iframe.remove();
-    }
-
+    // Detiene el video, cierra el modal y rehabilita el scroll
+    const closeModal = () => {
+      const iframe = modal.querySelector('iframe');
+      if (iframe) {
+        iframe.remove();
+      }
+      modal.style.display = "none";
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    };
 
   // Cierra el modal cuando se hace clic en la "X"
   if (closeBtn){
     closeBtn.onclick = function() {
-      stopVideoModal();
-      if (!modal) return;
-      modal.style.display = "none";
+      closeModal();
     }
   }
 
   // Cierra el modal si el usuario hace clic fuera de él
   window.onclick = function(event) {
-    stopVideoModal();
     if (event.target == modal) {
-        modal.style.display = "none";
+        closeModal();
     }
   }
 
-  /*DaylyMotion Handler*/
-// Seleccionar todos los iframes que tienen el atributo data-src
-const iframes = document.querySelectorAll('iframe[data-src]');
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    const iframe = entry.target;
-
-    if (entry.isIntersecting) {
-      // Asignar el valor de data-src a src para cargar el video
-      if (!iframe.src) {
-        iframe.src = iframe.getAttribute('data-src');
-      }
-    } else {
-      // Eliminar el src para detener la reproducción cuando salga de la vista
-      iframe.removeAttribute('src');
-    }
-  });
-}, { threshold: 0.5 });
-
-// Observar cada iframe
-iframes.forEach(iframe => observer.observe(iframe));
+  /* Video Lazy-Load Handler (initialized after Owl Carousel below) */
 
     // Initiate the wowjs
     new WOW().init();
@@ -158,6 +148,24 @@ navLinks.forEach(link => {
             }
         }
     });
+
+    // Observar todos los iframes (incluyendo clones de Owl Carousel y el modal)
+    const iframes = document.querySelectorAll('iframe[data-src]');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const iframe = entry.target;
+
+            if (entry.isIntersecting) {
+                if (!iframe.src) {
+                    iframe.src = iframe.getAttribute('data-src');
+                }
+            } else {
+                iframe.removeAttribute('src');
+            }
+        });
+    }, { threshold: 0.5 });
+
+    iframes.forEach(iframe => observer.observe(iframe));
 
     // Portfolio filter
     var portfolioIsotope = $('.portfolio-container').isotope({
