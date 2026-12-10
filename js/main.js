@@ -136,16 +136,59 @@ navLinks.forEach(link => {
     }, {offset: '80%'});
 
 
-    // Youtube carousel
-    $(".testimonials-carousel").owlCarousel({
+    // Youtube / Vimeo carousel
+    var $videoCarousel = $(".testimonials-carousel").owlCarousel({
         center: true,
         autoplay: false,
-        dots: true,
+        dots: false,
         loop: true,
         responsive: {
             0:{
                 items:1
             }
+        }
+    });
+
+    // Hybrid carousel controls (Prev/Next + Counter + Pills)
+    var $videoCounter = $('.video-counter');
+    var $videoPills = $('.video-pill');
+    var pillsContainer = document.querySelector('.video-pills');
+    var totalVideos = $videoPills.length;
+
+    function updateVideoControls(index) {
+        if (!totalVideos) return;
+        var safeIndex = ((index % totalVideos) + totalVideos) % totalVideos;
+        $videoCounter.text((safeIndex + 1) + ' / ' + totalVideos);
+        $videoPills.removeClass('active').attr('aria-selected', 'false');
+        var $activePill = $videoPills.eq(safeIndex).addClass('active').attr('aria-selected', 'true');
+
+        if (pillsContainer && $activePill.length) {
+            var pillEl = $activePill[0];
+            var targetLeft = pillEl.offsetLeft - (pillsContainer.clientWidth / 2) + (pillEl.clientWidth / 2);
+            pillsContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+    }
+
+    $('.video-prev').on('click', function () {
+        $videoCarousel.trigger('prev.owl.carousel');
+    });
+
+    $('.video-next').on('click', function () {
+        $videoCarousel.trigger('next.owl.carousel');
+    });
+
+    $videoPills.on('click', function () {
+        var targetSlide = parseInt($(this).data('slide'), 10);
+        if (!isNaN(targetSlide)) {
+            $videoCarousel.trigger('to.owl.carousel', [targetSlide, 300, true]);
+            updateVideoControls(targetSlide);
+        }
+    });
+
+    $videoCarousel.on('changed.owl.carousel', function (event) {
+        if (event.item && typeof event.relatedTarget.relative === 'function') {
+            var realIndex = event.relatedTarget.relative(event.item.index);
+            updateVideoControls(realIndex);
         }
     });
 
