@@ -1763,7 +1763,6 @@ div#quad {
     justify-content: center;
     overflow: hidden;
     background-color: rgba(0, 0, 0, 0.96);
-    backdrop-filter: blur(6px);
   }
   
   .modal-content {
@@ -1773,20 +1772,25 @@ div#quad {
     width: min(92vw, calc((100vh - 88px) * 16 / 9));
     width: min(92vw, calc((100dvh - 88px) * 16 / 9));
     max-width: none;
-    background-color: rgb(0, 0, 0);
+    background-color: #000000;
+    border: none;
     border-radius: 10px;
     overflow: visible;
+    isolation: isolate;
+    transform: translateZ(0);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
   }
 
   @media (max-width: 767.98px) {
     .modal {
       padding: 56px 14px 20px;
+      background-color: #000000;
     }
 
     .modal-content {
       width: min(94vw, calc((100vh - 84px) * 16 / 9));
       width: min(94vw, calc((100dvh - 84px) * 16 / 9));
+      box-shadow: none;
     }
   }
 
@@ -1831,8 +1835,11 @@ div#quad {
   }
   
 .popup {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: none;
+    background-color: #000000;
     border-radius: 10px;
     box-shadow: none;
 }
