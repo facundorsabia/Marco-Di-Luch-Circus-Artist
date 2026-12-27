@@ -3,10 +3,11 @@
 
 <head>
     <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Marco Di Luch - Circus Artist</title>
 
-    <link rel="preload" as="image" href="img/hero.jpg">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="preload" as="image" href="img/hero.jpg" media="(min-width: 993px)">
+    <link rel="preload" as="image" href="img/aerialStraps.jpg" media="(max-width: 992px)">
     <meta
         content="Marco Di Luch, Circus, Circus artist, trapeze, flying trapeze, performer, circus performer, cordelisse, devilstick, rope, aerial straps, coach, circus coach, juggling, silks, clown, club med, , trapeze artist, artist"
         name="keywords">
@@ -32,7 +33,7 @@
     <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link href="css/style.css?v=31" rel="stylesheet">
+    <link href="css/style.css?v=34" rel="stylesheet">
 </head>
 
 <body data-spy="scroll" data-target=".navbar" data-offset="51">
@@ -68,7 +69,7 @@
                         <div class="hero-content">
                             <div class="hero-text">
                                 <h1>Marco Di Luch</h1>
-                                <h2></h2>
+                                <div class="hero-specialty"><h2></h2></div>
                                 <div class="typed-text">Speciality Act, Aerial Pole, Aerialist, Cube Manipulation</div>
                             </div>
                             <div class="hero-btn">
@@ -285,7 +286,7 @@
     <!-- Skills Start -->
     <div class="team" id="skills">
         <div class="container team-container">
-            <div class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
+            <div class="section-header text-center">
                 <h2>Skills</h2>
             </div>
             <div class="row">
@@ -402,7 +403,7 @@
     <!-- Gallery End -->
 
     <!-- Contact Start -->
-    <div class="contact wow fadeInUp" data-wow-delay="0.1s" id="contact">
+    <div class="contact" id="contact">
         <div class="container-fluid">
             <div class="container">
                 <div class="row align-items-center">
@@ -485,7 +486,7 @@
 
 
     <!-- Footer Start -->
-    <div class="footer wow fadeIn" data-wow-delay="0.3s">
+    <div class="footer">
         <div class="container-fluid">
             <div class="container">
                 <div class="footer-info">
@@ -549,12 +550,6 @@
     <a href="#" class="btn back-to-top"><i class="fa fa-chevron-up"></i></a>
 
 
-    <!-- Pre Loader -->
-    <div id="loader" class="show">
-        <div class="loader"></div>
-    </div>
-
-
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://geo.dailymotion.com/player/sdk.js"></script>
@@ -572,7 +567,7 @@
     <script src="mail/contact.js"></script>
 
     <!-- Template Javascript -->
-    <script src="js/main.js?v=9"></script>
+    <script src="js/main.js?v=10"></script>
 </body>
 
 </html>

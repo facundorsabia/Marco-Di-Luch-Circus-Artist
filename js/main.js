@@ -7,16 +7,6 @@
     }
     window.scrollTo(0, 0);
 
-    // loader
-    var loader = function () {
-        setTimeout(function () {
-            if ($('#loader').length > 0) {
-                $('#loader').removeClass('show');
-            }
-        }, 1);
-    };
-    loader();
-
     // Subtle inverse mouse movement on the hero background
     var hero = document.querySelector('.hero');
     var hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -48,6 +38,20 @@
 
     // Initiate the wowjs
     new WOW().init();
+
+    // Reveal once, even when the visitor jumps directly to a section.
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const reveals = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('in-view');
+                reveals.unobserve(entry.target);
+            }
+        }, { rootMargin: '0px 0px -6% 0px' });
+
+        document.querySelectorAll('.section-header, .about-text p, .footer-info, #youtube, #contact')
+            .forEach(element => reveals.observe(element));
+    }
 
     // Back to top button
     $(window).scroll(function () {
@@ -95,7 +99,9 @@
     });
 
     // Typed Initiate
-    if ($('.hero .hero-text h2').length == 1) {
+    if (prefersReducedMotion) {
+        $('.hero-text h2').text('Aerialist');
+    } else if ($('.hero .hero-text h2').length == 1) {
         var typed_strings = $('.hero .hero-text .typed-text').text();
         var typed = new Typed('.hero .hero-text h2', {
             strings: typed_strings.split(', '),
