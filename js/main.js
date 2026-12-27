@@ -227,9 +227,29 @@ galleryHover.addEventListener('change', function () {
     });
 });
 
+const mobileGallery = window.matchMedia('(max-width: 767.98px)');
+const preview = document.querySelector('.photo-preview');
+const previewImage = preview.querySelector('img');
+
+preview.addEventListener('click', () => preview.close());
+mobileGallery.addEventListener('change', () => {
+    if (preview.open) preview.close();
+    document.querySelectorAll('.quad.full, .quad figure.expanded').forEach(element => {
+        element.classList.remove('full', 'expanded');
+    });
+});
+
 document.querySelectorAll('.quad figure').forEach(function (figure) {
     figure.addEventListener('click', function () {
         if (galleryHover.matches) return;
+        if (mobileGallery.matches && preview.showModal) {
+            const image = figure.querySelector('img');
+            previewImage.src = image.currentSrc || image.src;
+            previewImage.alt = image.alt;
+            preview.querySelector('p').textContent = figure.querySelector('figcaption').textContent;
+            preview.showModal();
+            return;
+        }
         var expanded = figure.classList.toggle('expanded');
         figure.closest('.quad').classList.toggle('full', expanded);
     });

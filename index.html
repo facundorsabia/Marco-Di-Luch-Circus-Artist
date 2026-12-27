@@ -32,7 +32,7 @@
     <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link href="css/style.css?v=29" rel="stylesheet">
+    <link href="css/style.css?v=30" rel="stylesheet">
 </head>
 
 <body data-spy="scroll" data-target=".navbar" data-offset="51">
@@ -40,8 +40,8 @@
     <div class="navbar navbar-expand-lg bg-light navbar-light">
         <div class="container-fluid">
             <a href="index.html" class="navbar-brand">Circus Performer</a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-                <span class="navbar-toggler-icon"></span>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="menu-icon" aria-hidden="true"><span></span></span>
             </button>
 
             <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
@@ -512,6 +512,12 @@
     </div>
     <!-- Footer End -->
 
+    <dialog class="photo-preview" aria-labelledby="photo-title">
+        <button type="button" aria-label="Close photo">&times;</button>
+        <img alt="">
+        <p id="photo-title"></p>
+    </dialog>
+
     <!-- CV Modal Start -->
     <div class="modal fade cv-modal" id="cvModal" tabindex="-1" role="dialog" aria-labelledby="cvModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
@@ -566,7 +572,7 @@
     <script src="mail/contact.js"></script>
 
     <!-- Template Javascript -->
-    <script src="js/main.js?v=7"></script>
+    <script src="js/main.js?v=8"></script>
 </body>
 
 </html>

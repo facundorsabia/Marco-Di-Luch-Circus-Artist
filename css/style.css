@@ -1696,7 +1696,8 @@ button.btn:active {
   .quad.full figure:not(.expanded) { pointer-events: none; }
 
 @media (max-width: 767.98px) {
-    .expanded { transform: scale(1.2); z-index: 5;  }
+    .expanded { transform: scale(1.1); z-index: 5; }
+    .quad figure figcaption { text-align: center; }
     .gallery-cell:nth-child(1) { transform-origin: center; }
     .gallery-cell:nth-child(2) { transform-origin: center; }
     .gallery-cell:nth-child(3) { transform-origin: center; }
@@ -2053,4 +2054,92 @@ button.btn:active {
             to   { transform: scale(.78); filter: brightness(.32); }
         }
     }
+}
+
+.menu-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: #EF233C;
+}
+
+.menu-icon::before,
+.menu-icon::after,
+.menu-icon span {
+    content: "";
+    grid-area: 1 / 1;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .3s ease, opacity .2s ease;
+}
+
+.menu-icon::before { transform: translateY(-7px); }
+.menu-icon::after { transform: translateY(7px); }
+[aria-expanded="true"] .menu-icon::before { transform: rotate(45deg); }
+[aria-expanded="true"] .menu-icon::after { transform: rotate(-45deg); }
+[aria-expanded="true"] .menu-icon span { transform: scaleX(0); opacity: 0; }
+
+.photo-preview:not([open]) { display: none; }
+
+@media (max-width: 767.98px) {
+    html:has(.photo-preview[open]) { overflow: hidden; }
+
+    .photo-preview {
+        width: 100%;
+        max-width: 100%;
+        max-height: 100dvh;
+        padding: 0;
+        margin: auto;
+        border: 0;
+        color: white;
+        background: transparent;
+        text-align: center;
+    }
+
+    .photo-preview::backdrop {
+        background: rgb(10 10 14 / 60%);
+        -webkit-backdrop-filter: blur(9px);
+        backdrop-filter: blur(9px);
+    }
+
+    .photo-preview button {
+        display: block;
+        margin: 0 8px 4px auto;
+        width: 44px;
+        height: 44px;
+        color: white;
+        font-size: 32px;
+        line-height: 1;
+        border: none;
+        background: transparent;
+    }
+
+    .photo-preview img {
+        display: block;
+        width: 100%;
+        max-height: 75dvh;
+        object-fit: contain;
+    }
+
+    #photo-title {
+        margin: 0;
+        padding: 14px 18px;
+        font-size: 1.1rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .photo-preview[open] { animation: preview-in .3s ease-out; }
+        @keyframes preview-in {
+            from { opacity: 0; transform: scale(.92); }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-icon::before, .menu-icon::after, .menu-icon span { transition: none; }
 }
