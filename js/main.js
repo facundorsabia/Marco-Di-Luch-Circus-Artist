@@ -6,9 +6,6 @@
         history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
-    window.addEventListener('load', function () {
-        window.scrollTo(0, 0);
-    });
 
     // loader
     var loader = function () {
@@ -60,26 +57,15 @@
             $('.back-to-top').fadeOut('slow');
         }
     });
+    function scrollToSection(top) {
+        var duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 480;
+        $(document.scrollingElement).stop(true).animate({ scrollTop: Math.max(0, top) }, duration, 'easeOutCubic');
+    }
+
     $('.back-to-top').click(function () {
-        $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
+        scrollToSection(0);
         return false;
     });
-
-  //
-
-//Close nav menu on mobile when clicking items:
-const navbarCollapse = document.getElementById('navbarCollapse');
-const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-
-// Añadir evento de clic a cada enlace de navegación
-navLinks.forEach(link => {
-    link.addEventListener('click', function() {
-        // Verificar si el menú está abierto y cerrarlo
-        if (navbarCollapse.classList.contains('show')) {
-            navbarCollapse.classList.remove('show');
-        }
-    });
-});
 
     // Sticky Navbar
     $(window).scroll(function () {
@@ -91,20 +77,21 @@ navLinks.forEach(link => {
     });
 
 
-    // Smooth scrolling on the navbar links
-    $(".navbar-nav a").on('click', function (event) {
-        if (this.hash !== "") {
-            event.preventDefault();
+    $('.navbar-nav a, .hero-btn a[href="#contact"]').on('click', function (event) {
+        $('#navbarCollapse').removeClass('show');
+        $('.navbar-toggler').attr('aria-expanded', 'false');
+        if (!this.hash || this.dataset.toggle === 'modal') return;
 
-            $('html, body').animate({
-                scrollTop: $(this.hash).offset().top - 45
-            }, 1500, 'easeInOutExpo');
+        var target = document.getElementById(this.hash.slice(1));
+        if (!target) return;
+        event.preventDefault();
 
-            if ($(this).parents('.navbar-nav').length) {
-                $('.navbar-nav .active').removeClass('active');
-                $(this).closest('a').addClass('active');
-            }
-        }
+        // On mobile the header leaves the document flow when it becomes fixed.
+        var navbar = document.querySelector('.navbar');
+        var mobile = window.matchMedia('(max-width: 991.98px)').matches;
+        var offset = mobile ? navbar.offsetHeight : 45;
+        if (getComputedStyle(navbar).position === 'relative') offset += navbar.offsetHeight;
+        scrollToSection(this.hash === '#home' ? 0 : $(target).offset().top - offset);
     });
 
     // Typed Initiate
