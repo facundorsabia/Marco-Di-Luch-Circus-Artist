@@ -32,29 +32,14 @@
     <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link href="css/style.css" rel="stylesheet">
+    <link href="css/style.css?v=27" rel="stylesheet">
 </head>
 
 <body data-spy="scroll" data-target=".navbar" data-offset="51">
-    <!-- Modal Pop Up-->
-    <div id="videoModal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <div class="testimonial-item">
-                <div>
-                    <iframe loading="lazy" class="youtube popup"
-                        data-src="https://player.vimeo.com/video/1254098922?playsinline=1&title=0&byline=0&portrait=0&dnt=1" title="Show reel Aerial Pole" frameborder="0"
-                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
-                        allowfullscreen></iframe>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Nav Bar Start -->
     <div class="navbar navbar-expand-lg bg-light navbar-light">
         <div class="container-fluid">
-            <a href="index.html" class="navbar-brand">Aerial Pole Artist & Multi Skill Perfomer</a>
+            <a href="index.html" class="navbar-brand">Circus Performer</a>
             <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -65,7 +50,7 @@
                     <a href="#about" class="nav-item nav-link">About</a>
                     <a href="#youtube" class="nav-item nav-link">Videos</a>
                     <a href="#skills" class="nav-item nav-link">Skills</a>
-                    <a href="#cv" class="nav-item nav-link">Experience</a>
+                    <a href="#cvModal" class="nav-item nav-link" data-toggle="modal" data-target="#cvModal">CV</a>
                     <a href="#contact" class="nav-item nav-link">Contact</a>
                     <a href="#gallery" class="nav-item nav-link">Gallery</a>
                 </div>
@@ -74,286 +59,137 @@
     </div>
     <!-- Nav Bar End -->
 
-    <!-- Hero Start -->
-    <div class="hero" id="home">
-        <div class="container-fluid">
-            <div class="row align-items-center">
-                <div class="col-sm-12 col-md-6">
-                    <div class="hero-content">
-                        <div class="hero-text">
-                            <h1>Marco Di Luch</h1>
-                            <h2></h2>
-                            <div class="typed-text">
-                                Aerial Pole Speciality Act, Aerial Straps/Rope Solo/Duo, Cube & Fire/Led Staff
-                                Manipulation
+    <div class="intro" id="home">
+        <!-- Hero Start -->
+        <div class="hero">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-sm-12 col-md-6">
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <h1>Marco Di Luch</h1>
+                                <h2></h2>
+                                <div class="typed-text">Speciality Act, Aerial Pole, Aerialist, Cube Manipulation</div>
+                            </div>
+                            <div class="hero-btn">
+                                <a class="btn" href="#contact">Contact Me</a>
                             </div>
                         </div>
-                        <div class="hero-btn">
-                            <a class="btn" href="#contact">Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Hero End -->
+
+
+        <!-- About Start -->
+        <div class="about" id="about">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="about-img">
+                            <img loading="lazy" src="img/about.jpg" width="1248" height="832" alt="Image">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="about-content">
+                            <div class="section-header text-left">
+                                <p>Know me better</p>
+                                <h2>About Me</h2>
+                            </div>
+                            <div class="about-text">
+                                <p>My name is Marco Di Luch, and I’m a professional circus artist specializing in aerial pole, with over ten years of experience performing aboard cruise ships and in international productions around the world.</p>
+                                <p>I bring a fresh, natural and captivating presence to the stage, combining technical precision, artistry and personality to create a memorable experience for the audience. Beyond my main discipline, my versatility as a performer allows me to adapt to different artistic styles and contribute to a wide range of creative concepts.</p>
+                                <p>I’m always eager to explore new stages, collaborate with inspiring artists and embrace new artistic challenges.</p>
+                                <p>What I love most about circus is how a single movement can make an entire audience hold its breath. No matter where we come from or what language we speak, we can share that same emotion, even if only for a moment.</p>
+                                <p>That’s the connection I seek every time I step on stage.</p>
+                            </div>
+                            <a class="btn" href="#cvModal" data-toggle="modal" data-target="#cvModal">View CV</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        <!-- About End -->
     </div>
-    <!-- Hero End -->
-
-
-    <!-- About Start -->
-    <div class="about wow fadeInUp" data-wow-delay="0.1s" id="about">
-        <div class="container-fluid">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <div class="about-img">
-                        <img loading="lazy" src="img/about.jpg" alt="Image">
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="about-content">
-                        <div class="section-header text-left">
-                            <p>Know me better</p>
-                            <h2>About Me</h2>
-                        </div>
-                        <div class="display:none" id="cv"></div>
-                        <div class="about-text">
-                            <p>I am Marco Di Luch, a professional circus artist with over ten years of experience
-                                performing in circuses, hotels, dinner shows, and events around the world.</p>
-                            <p>I am aerialist with mains Aerial Pole and Aerial Straps acts. I also perform Aerial Rope
-                                and Ground Pole acts. I have experience working with acro duos and aerial duos, and
-                                extra skills like LED and Fire Staff Manipulation for receptions and events.</p>
-                            <p>I have worked with companies like Cirque Du Soleil and Club Med Resort partnership,
-                                Cirque Mondial in France, Circus Espinol Rumania, ALAR dinner show Greece, Cirque
-                                Achille Zavatta Mauritius, Cabaret Edition Barcelona, Sendaviva Park Spain, Luain
-                                Producciones, Servían Circus Argentina and more. </p>
-                            <p>Also I worked as an independent coach and in circus schools like Trapeze Arts inc USA,
-                                Flying Monkeys Ireland. </p>
-                            <p>I am fluent in English, Spanish, Portuguese, and French, helping me work effectively with
-                                international work teams and colleagues. </p>
-                        </div>
-                        <a class="btn" href="#experience" id="displayCV">CV Work Experience</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- About End -->
-
-    <!-- Experience Start -->
-    <div class="experience" id="experience">
-        <div class="container">
-            <header class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
-                <p>My Resume</p>
-                <h2>Working Experience</h2>
-            </header>
-            <div class="timeline">
-                <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2024</div>
-                        <h2>Circus Espinol, Rumania</h2>
-                        <h4>Circus Artist</h4>
-                        <p>
-                            Aerial Pole - Aerial straps acts
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2024</div>
-                        <h2>ALAR Dinner Show, Greece</h2>
-                        <h4>Circus Artist</h4>
-                        <p>
-                            3 different shows with Aerial Pole, Aerial straps bath tub, <br>
-                            Ground Pole, Acro duo and LED/Fire Staff Manipulation.
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2023</div>
-                        <h2>Cirque Achille Zavatta, Mauritius</h2>
-                        <h4>Circus Artist</h4>
-                        <p>
-                            Aerial Pole - Aerial Straps Acts
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2023</div>
-                        <h2>Luain Producciones, Argentina</h2>
-                        <h4>Circus Artist</h4>
-                        <p>
-                            Ground pole - LED/Fire staff manipulation for events
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2022</div>
-                        <h2>Sendaviva Park, Spain</h2>
-                        <h4>Circus Artist</h4>
-                        <p>
-                            Aerial straps solo - Aerial Rope Duo. <br>
-                            Magic performances and acting for kids.
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2021</div>
-                        <h2>Cirque Mondial, France</h2>
-                        <h4>Circus Artist</h4>
-                        <p>
-                            Aerial Straps - Aerial Rope Acts
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2020</div>
-                        <h2> Flying Monkeys, Ireland</h2>
-                        <h4>Flying Trapeze Instructor</h4>
-                        <p>
-                            Flying trapeze coach and instructor at Flying Monkeys, Dublin, Ireland.
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2019</div>
-                        <h2>Cabaret Edition, Barcelona, Spain</h2>
-                        <h4>Circus Artist</h4>
-                        <p>
-                            Aerial Straps
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2019</div>
-                        <h2>Trapeze Arts inc. California, USA</h2>
-                        <h4>Performer and Instructor</h4>
-                        <p>
-                            Flying Trapeze/Aerial Instructor and Performer
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2018</div>
-                        <h2>Club Med Yasmina, Morocco</h2>
-                        <h4>Circus Manager</h4>
-                        <p>
-                            In charge of rigging, formation and organization <br>
-                            of 5 people group for teaching and performing in resorts
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2017</div>
-                        <h2>Creactive by Cirque du Soleil, France</h2>
-                        <h4>Circus Artist and Instructor</h4>
-                        <p>
-                            Flying Trapeze - Aerials
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2016</div>
-                        <h2>Royal Eight Nation Circus, Kaifeng, China.</h2>
-                        <h4>Circus Artist</h4>
-                        <p>
-                            Flying Trapeze
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2015</div>
-                        <h2>Circe Company - Backyard Circus Playa del Carmen, México.</h2>
-                        <h4>circus artist</h4>
-                        <p>
-                            Aerial Artist - Fire Performer
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2015</div>
-                        <h2>Summer Camp French Woods Sports and Arts Center, NY, USA.</h2>
-                        <h4>Instructor</h4>
-                        <p>
-                            Flying Trapeze & Aerial Instructor
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                    <div class="timeline-text">
-                        <div class="timeline-date">2014</div>
-                        <h2>Club Med Resorts, Mexico and Brasil</h2>
-                        <h4>Artist and Instructor</h4>
-                        <p>
-                            Circus Coach, Performer and Animator.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Job Experience End -->
 
     <!-- Gallery Start -->
-    <div id="gallery1">
-        <div id="quad">
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery1.png" alt="Aerial Pole">
-                <figcaption>Aerial Pole</figcaption>
-            </figure>
-            <figure>
-                <img src="img/Gallery/gallery2.png" alt="Marco Di Luch Aerial Straps">
-                <figcaption>Aerial Straps</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery3.png" alt="Rope Solo">
-                <figcaption>Rope Solo</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery4.png" alt="Rope Duo">
-                <figcaption>Straps Bath Tub</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery5.png" alt="Rope">
-                <figcaption>Flying Trapeze</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery6.png" alt="Fire Performer">
-                <figcaption>Fire Performer</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery7.png" alt="Rope Duo">
-                <figcaption>Rope Duo</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery8.png" alt="Bath Tube Greece">
-                <figcaption>Bath Tube Greece</figcaption>
-            </figure>
+    <div class="gallery-strip" id="gallery1">
+        <div class="quad wow fadeInLeft" data-wow-offset="60">
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/pole-arch.jpg" width="848" height="1252" alt="Aerial Pole">
+                    <figcaption>Aerial Pole</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img src="img/Gallery/gallery2.png" width="1700" height="1150" alt="Marco Di Luch Aerial Straps">
+                    <figcaption>Aerial Straps</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery3.png" width="1700" height="1150" alt="Rope Solo">
+                    <figcaption>Rope Solo</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery4.png" width="1700" height="1150" alt="Rope Duo">
+                    <figcaption>Straps Bath Tub</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/cube.jpg" width="1700" height="1133" alt="Marco Di Luch performing with a cube">
+                    <figcaption>Cube Manipulation</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/duo-straps-germany.jpg" width="1324" height="1700" alt="Marco Di Luch and a partner on aerial straps">
+                    <figcaption>Duo Aerial Straps</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/cube-manipulation.jpg" width="1359" height="1700" alt="Marco Di Luch during his cube manipulation act">
+                    <figcaption>Cube Manipulation</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery8.png" width="1700" height="1150" alt="Bath Tube Greece">
+                    <figcaption>Bath Tube Greece</figcaption>
+                </figure>
+            </div>
         </div>
     </div>
     <!-- Gallery End -->
 
     <!-- YouTube Start -->
-    <div class="testimonial wow fadeInUp" data-wow-delay="0.1s" id="youtube">
+    <div class="testimonial" id="youtube">
         <div class="container">
             <div class="section-header text-center">
-                <h2 class="text-white">VIDEO GALLERY</h2>
+                <h2 class="text-white">What I Do</h2>
             </div>
         </div>
         <div class="owl-carousel testimonials-carousel" data-interval="false">
             <div class="testimonial-item">
+                <h3 class="video-title">Show Reel Aerial Pole</h3>
+                <div class="video-frame is-loading">
+                    <div class="video-loading" aria-label="Loading video"><span></span></div>
+                    <iframe loading="lazy" class="youtube"
+                        data-src="https://player.vimeo.com/video/1254098922?playsinline=1&title=0&byline=0&portrait=0&dnt=1" title="Show Reel Aerial Pole" frameborder="0"
+                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="testimonial-item">
                 <h3 class="video-title">Aerial Pole Speciality Act</h3>
-                <div>
+                <div class="video-frame is-loading">
+                    <div class="video-loading" aria-label="Loading video"><span></span></div>
                     <iframe loading="lazy" class="youtube"
                         data-src="https://player.vimeo.com/video/1254098920?playsinline=1&title=0&byline=0&portrait=0&dnt=1" title="Aerial Pole Speciality Act" frameborder="0"
                         allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
@@ -361,18 +197,9 @@
                 </div>
             </div>
             <div class="testimonial-item">
-                <h3 class="video-title">Show Reel Aerial Pole</h3>
-                <div>
-                    <iframe loading="lazy" class="youtube"
-                        data-src="https://player.vimeo.com/video/1254098922?playsinline=1&title=0&byline=0&portrait=0&dnt=1" title="Show Reel Aerial Pole" frameborder="0"
-                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
-                        allowfullscreen></iframe>
-                </div>
-            </div>
-
-            <div class="testimonial-item">
                 <h3 class="video-title">Show Reel Multi Skills Performer</h3>
-                <div>
+                <div class="video-frame is-loading">
+                    <div class="video-loading" aria-label="Loading video"><span></span></div>
                     <iframe loading="lazy" class="youtube"
                         data-src="https://player.vimeo.com/video/1254098921?playsinline=1&title=0&byline=0&portrait=0&dnt=1" title="Show Reel Multi Skills Performer" frameborder="0"
                         allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
@@ -381,7 +208,8 @@
             </div>
             <div class="testimonial-item">
                 <h3 class="video-title">Aerial Straps Solo Act</h3>
-                <div>
+                <div class="video-frame is-loading">
+                    <div class="video-loading" aria-label="Loading video"><span></span></div>
                     <iframe loading="lazy" class="youtube"
                         data-src="https://player.vimeo.com/video/1254098923?playsinline=1&title=0&byline=0&portrait=0&dnt=1" title="Aerial Straps Solo Act" frameborder="0"
                         allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
@@ -390,7 +218,8 @@
             </div>
             <div class="testimonial-item">
                 <h3 class="video-title">Cube Manipulation Act</h3>
-                <div>
+                <div class="video-frame is-loading">
+                    <div class="video-loading" aria-label="Loading video"><span></span></div>
                     <iframe loading="lazy" class="youtube"
                         data-src="https://player.vimeo.com/video/1254099026?playsinline=1&title=0&byline=0&portrait=0&dnt=1" title="Cube Manipulation Act" frameborder="0"
                         allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
@@ -399,7 +228,8 @@
             </div>
             <div class="testimonial-item">
                 <h3 class="video-title">Duo Aerial Straps Act</h3>
-                <div>
+                <div class="video-frame is-loading">
+                    <div class="video-loading" aria-label="Loading video"><span></span></div>
                     <iframe loading="lazy" class="youtube"
                         data-src="https://player.vimeo.com/video/1254099040?playsinline=1&title=0&byline=0&portrait=0&dnt=1" title="Duo Aerial Straps Act" frameborder="0"
                         allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
@@ -408,7 +238,8 @@
             </div>
             <div class="testimonial-item">
                 <h3 class="video-title">Aerial Rope Act</h3>
-                <div>
+                <div class="video-frame is-loading">
+                    <div class="video-loading" aria-label="Loading video"><span></span></div>
                     <iframe loading="lazy" class="youtube"
                         data-src="https://player.vimeo.com/video/1254099042?playsinline=1&title=0&byline=0&portrait=0&dnt=1" title="Aerial Rope Act" frameborder="0"
                         allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
@@ -438,8 +269,8 @@
                 </button>
             </div>
             <div class="video-pills" role="tablist" aria-label="Select video">
-                <button type="button" class="video-pill active" role="tab" aria-selected="true" data-slide="0">Aerial Pole Act</button>
-                <button type="button" class="video-pill" role="tab" aria-selected="false" data-slide="1">Show Reel Aerial Pole</button>
+                <button type="button" class="video-pill active" role="tab" aria-selected="true" data-slide="0">Show Reel Aerial Pole</button>
+                <button type="button" class="video-pill" role="tab" aria-selected="false" data-slide="1">Aerial Pole Act</button>
                 <button type="button" class="video-pill" role="tab" aria-selected="false" data-slide="2">Multi Skills Reel</button>
                 <button type="button" class="video-pill" role="tab" aria-selected="false" data-slide="3">Aerial Straps Solo</button>
                 <button type="button" class="video-pill" role="tab" aria-selected="false" data-slide="4">Cube Manipulation</button>
@@ -447,18 +278,6 @@
                 <button type="button" class="video-pill" role="tab" aria-selected="false" data-slide="6">Aerial Rope</button>
             </div>
         </div>
-        <div class="banner wow zoomIn" data-wow-delay="0.1s">
-            <div class="container">
-                <div class="container banner-text">
-                    <p>
-                        Here you can see me in action, performing all around the world.
-                    </p>
-                    <a href="https://www.youtube.com/channel/UCqH4_LzVkIXQVYF6i3sO6iw" target="_blank" class="btn">You
-                        Tube</a>
-                </div>
-            </div>
-        </div>
-    </div>
     </div>
     <!-- YouTube End -->
 
@@ -467,63 +286,58 @@
     <div class="team" id="skills">
         <div class="container team-container">
             <div class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
-                <p>What i do</p>
                 <h2>Skills</h2>
             </div>
             <div class="row">
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.0s">
                     <div class="team-item">
                         <div class="team-img">
-                            <img loading="lazy" src="img/Aerial Pole.png" alt="Aerial Pole">
+                            <img loading="lazy" src="img/Aerial Pole.png" width="1080" height="1080" alt="Aerial Pole">
                         </div>
                         <div class="team-text">
                             <h2>Aerial Pole</h2>
-                            <h4>Artist</h4>
-                            <p>
-                                One of my aerial experiences.
-                            </p>
+                            <p>Main Speciality Act</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.2s">
                     <div class="team-item">
                         <div class="team-img">
-                            <img loading="lazy" src="img/Straps.png" alt="Rope Corde Lisse">
+                            <img loading="lazy" src="img/Straps.png" width="1080" height="1080" alt="Rope Corde Lisse">
                         </div>
                         <div class="team-text">
-                            <h2>Aerialist </h2>
-                            <h4>Artist</h4>
-                            <p>
-                                Aerial Straps and Rope Solo/Duo
-                            </p>
+                            <h2>Aerialist</h2>
+                            <ul role="list">
+                                <li>Straps solo act</li>
+                                <li>Rope (corde lisse) solo act</li>
+                                <li>Aerial duos (straps and rope)</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.4s">
                     <div class="team-item">
                         <div class="team-img">
-                            <img loading="lazy" src="img/Acro.png" alt="Image">
+                            <img loading="lazy" src="img/Acro.png" width="1080" height="1080" alt="Image">
                         </div>
                         <div class="team-text">
                             <h2>Ground acts</h2>
-                            <h4>Artist</h4>
-                            <p>
-                                Pole - Acro Duo - LED fire staff manipulation
-                            </p>
+                            <ul role="list">
+                                <li>Cube Manipulation act</li>
+                                <li>LED or fire Staff manipulation</li>
+                                <li>Pole</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.6s">
                     <div class="team-item">
                         <div class="team-img">
-                            <img loading="lazy" src="img/trapeze.png" alt="Flying Trapeze">
+                            <img loading="lazy" src="img/trapeze.png" width="1080" height="1080" alt="Flying Trapeze">
                         </div>
                         <div class="team-text">
                             <h2>Flying Trapeze</h2>
-                            <h4>Artist & Instructor</h4>
-                            <p>
-                                Experience as trapeze artist all over the world
-                            </p>
+                            <p>Coach and instructor in schools and camps</p>
                         </div>
                     </div>
                 </div>
@@ -533,40 +347,56 @@
     <!-- Skills End -->
 
     <!-- Gallery 2 Start  -->
-    <div id="gallery2ƒ">
-        <div id="quad">
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery9.png" alt="Aerial Pole">
-                <figcaption>Aerial Pole</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery10.png" alt="Rope Performer Marco Di Luch">
-                <figcaption>Rope Solo Marbella</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery11.png" alt="Aerial Straps">
-                <figcaption>Aerial Straps</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery12.png" alt="Silks">
-                <figcaption>Silks</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery13.png" alt="Straps Bath Tube">
-                <figcaption>Straps Bath Tube</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery14.png" alt="Fire Performer">
-                <figcaption>Fire Perfomer</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery15.png" alt="Trapeze">
-                <figcaption>Trapeze</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery16.png" alt="Bath Tube">
-                <figcaption>Bath Tube</figcaption>
-            </figure>
+    <div class="gallery-strip" id="gallery2ƒ">
+        <div class="quad wow fadeInRight" data-wow-offset="60">
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery9.png" width="1700" height="1150" alt="Aerial Pole">
+                    <figcaption>Aerial Pole</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery10.png" width="1700" height="1150" alt="Rope Performer Marco Di Luch">
+                    <figcaption>Rope Solo Marbella</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery11.png" width="1700" height="1150" alt="Aerial Straps">
+                    <figcaption>Aerial Straps</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery12.png" width="1700" height="1150" alt="Silks">
+                    <figcaption>Silks</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery13.png" width="1700" height="1150" alt="Straps Bath Tube">
+                    <figcaption>Straps Bath Tube</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery14.png" width="1700" height="1150" alt="Fire Performer">
+                    <figcaption>Fire Perfomer</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery15.png" width="1700" height="1150" alt="Trapeze">
+                    <figcaption>Trapeze</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery16.png" width="1700" height="1150" alt="Bath Tube">
+                    <figcaption>Bath Tube</figcaption>
+                </figure>
+            </div>
         </div>
     </div>
     <!-- Gallery End -->
@@ -576,7 +406,10 @@
         <div class="container-fluid">
             <div class="container">
                 <div class="row align-items-center">
-                    <div class="col-md-4"></div>
+                    <div class="col-md-4">
+                        <img class="contact-photo" src="img/contact-duo-straps.jpg" alt="Marco Di Luch performing duo aerial straps"
+                            width="904" height="1600" loading="lazy">
+                    </div>
                     <div class="col-md-8">
                         <div class="contact-form">
                             <div class="powr-contact-form" id="6ba0d449_1625247472">
@@ -596,40 +429,56 @@
     <!-- Contact End -->
 
     <!-- Gallery 3 Start  -->
-    <div id="gallery">
-        <div id="quad">
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery17.png" alt="Aerial Pole">
-                <figcaption>Aerial Pole</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery18.png" alt="Rope Solo">
-                <figcaption>Aerial Rope</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery19.png" alt="Rope">
-                <figcaption>Rope</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery20.png" alt="Rope Duo">
-                <figcaption>Rope Duo</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery21.png" alt="Straps">
-                <figcaption>Aerial SAtraps</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery22.png" alt="Rope Solo">
-                <figcaption>Rope Solo</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery23.png" alt="Silks">
-                <figcaption>Silks</figcaption>
-            </figure>
-            <figure>
-                <img loading="lazy" src="img/Gallery/gallery24.png" alt="Trapeze">
-                <figcaption>Trapeze</figcaption>
-            </figure>
+    <div class="gallery-strip" id="gallery">
+        <div class="quad wow fadeInLeft" data-wow-offset="60">
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery17.png" width="1700" height="1150" alt="Aerial Pole">
+                    <figcaption>Aerial Pole</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery18.png" width="1700" height="1150" alt="Rope Solo">
+                    <figcaption>Aerial Rope</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery19.png" width="1700" height="1150" alt="Rope">
+                    <figcaption>Rope</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery20.png" width="1700" height="1150" alt="Rope Duo">
+                    <figcaption>Rope Duo</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery21.png" width="1700" height="1150" alt="Straps">
+                    <figcaption>Aerial SAtraps</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery22.png" width="1700" height="1150" alt="Rope Solo">
+                    <figcaption>Rope Solo</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery23.png" width="1700" height="1150" alt="Silks">
+                    <figcaption>Silks</figcaption>
+                </figure>
+            </div>
+            <div class="gallery-cell">
+                <figure>
+                    <img loading="lazy" src="img/Gallery/gallery24.png" width="1700" height="1150" alt="Trapeze">
+                    <figcaption>Trapeze</figcaption>
+                </figure>
+            </div>
         </div>
     </div>
     <!-- Gallery End -->
@@ -641,10 +490,9 @@
             <div class="container">
                 <div class="footer-info">
                     <h2>Marco Di Luch</h2>
-                    <h3>Circus Artist based in EU</h3>
+                    <h3>Circus Artist based in Barcelona, Spain / Buenos Aires, Argentina</h3>
                     <div class="footer-menu">
                         <p><a class="text-white" href="mailto:marcodiluch@gmail.com">marcodiluch@gmail.com</a></p>
-                        <p><a class="text-white" href="mailto:trapesiando@hotmail.com">trapesiando@hotmail.com</a></p>
                     </div>
                     <div class="footer-social">
                         <a href="https://www.facebook.com/MarcoDiLuch" target="_blank"><i
@@ -663,6 +511,32 @@
         </div>
     </div>
     <!-- Footer End -->
+
+    <!-- CV Modal Start -->
+    <div class="modal fade cv-modal" id="cvModal" tabindex="-1" role="dialog" aria-labelledby="cvModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-content">
+                <div class="cv-modal-header">
+                    <div>
+                        <p class="cv-modal-eyebrow">MARCO DI LUCH</p>
+                        <h2 id="cvModalTitle">Curriculum Vitae</h2>
+                    </div>
+                    <div class="cv-modal-actions">
+                        <a class="btn cv-download" href="assets/marco-di-luch-cv.pdf" download="Marco-Di-Luch-CV.pdf">
+                            <i class="fas fa-download" aria-hidden="true"></i> Download CV
+                        </a>
+                        <button type="button" class="cv-close" data-dismiss="modal" aria-label="Close CV">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="cv-modal-body">
+                    <img src="assets/marco-di-luch-cv-preview.png" alt="Marco Di Luch CV">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CV Modal End -->
 
 
     <!-- Back to top button -->
@@ -692,7 +566,7 @@
     <script src="mail/contact.js"></script>
 
     <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=6"></script>
 </body>
 
 </html>

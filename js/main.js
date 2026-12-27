@@ -20,43 +20,34 @@
     };
     loader();
 
-    /*MODAL*/
-  // Selecciona el modal y la "X" para cerrarlo
-  const modal = document.getElementById("videoModal");
-  const closeBtn = document.getElementsByClassName("close")[0];
+    // Subtle inverse mouse movement on the hero background
+    var hero = document.querySelector('.hero');
+    var hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Muestra el modal cuando la página carga y deshabilita el scroll */
-    if (!modal) return;
-    modal.style.display = "flex";
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
+    if (hero && hasFinePointer && !prefersReducedMotion) {
+        var heroPointerFrame = null;
 
-    // Detiene el video, cierra el modal y rehabilita el scroll
-    const closeModal = () => {
-      const iframe = modal.querySelector('iframe');
-      if (iframe) {
-        iframe.remove();
-      }
-      modal.style.display = "none";
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-    };
+        hero.addEventListener('pointermove', function (event) {
+            if (event.pointerType !== 'mouse') return;
 
-  // Cierra el modal cuando se hace clic en la "X"
-  if (closeBtn){
-    closeBtn.onclick = function() {
-      closeModal();
+            if (heroPointerFrame) window.cancelAnimationFrame(heroPointerFrame);
+            heroPointerFrame = window.requestAnimationFrame(function () {
+                var bounds = hero.getBoundingClientRect();
+                var shiftX = ((bounds.left + bounds.width / 2 - event.clientX) / bounds.width) * 20;
+                var shiftY = ((bounds.top + bounds.height / 2 - event.clientY) / bounds.height) * 20;
+
+                hero.style.setProperty('--hero-shift-x', shiftX.toFixed(1) + 'px');
+                hero.style.setProperty('--hero-shift-y', shiftY.toFixed(1) + 'px');
+            });
+        });
+
+        hero.addEventListener('pointerleave', function () {
+            if (heroPointerFrame) window.cancelAnimationFrame(heroPointerFrame);
+            hero.style.setProperty('--hero-shift-x', '0px');
+            hero.style.setProperty('--hero-shift-y', '0px');
+        });
     }
-  }
-
-  // Cierra el modal si el usuario hace clic fuera de él
-  window.onclick = function(event) {
-    if (event.target == modal) {
-        closeModal();
-    }
-  }
-
-  /* Video Lazy-Load Handler (initialized after Owl Carousel below) */
 
     // Initiate the wowjs
     new WOW().init();
@@ -192,23 +183,41 @@ navLinks.forEach(link => {
         }
     });
 
-    // Observar todos los iframes (incluyendo clones de Owl Carousel y el modal)
+    // Lazy-load the carousel iframes, including the Owl Carousel clones
     const iframes = document.querySelectorAll('iframe[data-src]');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             const iframe = entry.target;
+            const frame = iframe.closest('.video-frame');
 
             if (entry.isIntersecting) {
-                if (!iframe.src) {
-                    iframe.src = iframe.getAttribute('data-src');
+                if (!iframe.hasAttribute('src')) {
+                    iframe.classList.remove('is-loaded');
+                    if (frame) frame.classList.remove('is-loaded');
+                    if (frame) frame.classList.add('is-loading');
+                    iframe.setAttribute('src', iframe.getAttribute('data-src'));
                 }
-            } else {
+            } else if (iframe.hasAttribute('src')) {
                 iframe.removeAttribute('src');
+                iframe.classList.remove('is-loaded');
+                if (frame) frame.classList.remove('is-loaded');
+                if (frame) frame.classList.add('is-loading');
             }
         });
     }, { threshold: 0.5 });
 
-    iframes.forEach(iframe => observer.observe(iframe));
+    iframes.forEach(iframe => {
+        iframe.addEventListener('load', function () {
+            if (!this.hasAttribute('src')) return;
+            this.classList.add('is-loaded');
+            var frame = this.closest('.video-frame');
+            if (frame) {
+                frame.classList.remove('is-loading');
+                frame.classList.add('is-loaded');
+            }
+        });
+        observer.observe(iframe);
+    });
 
     // Portfolio filter
     var portfolioIsotope = $('.portfolio-container').isotope({
@@ -223,18 +232,18 @@ navLinks.forEach(link => {
     });
 })(jQuery);
 
-//gallery
-var quadimages = document.querySelectorAll("#quad figure");
-for(i=0; i<quadimages.length; i++) {
-  quadimages[i].addEventListener('click', function(){ this.classList.toggle("expanded"); quad.classList.toggle("full") }); 
-}
+const galleryHover = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
 
-//Working experience mostrar al hacer click en boton
+galleryHover.addEventListener('change', function () {
+    document.querySelectorAll('.quad.full, .quad figure.expanded').forEach(function (element) {
+        element.classList.remove('full', 'expanded');
+    });
+});
 
-function mostrar(){
-    document.getElementById('experience').style.display = 'block';
-    }
-
-let displayCV = document.getElementById("displayCV");
-
-displayCV.addEventListener("click", mostrar);
+document.querySelectorAll('.quad figure').forEach(function (figure) {
+    figure.addEventListener('click', function () {
+        if (galleryHover.matches) return;
+        var expanded = figure.classList.toggle('expanded');
+        figure.closest('.quad').classList.toggle('full', expanded);
+    });
+});
