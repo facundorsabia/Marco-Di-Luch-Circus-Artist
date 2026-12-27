@@ -2088,6 +2088,7 @@ button.btn:active {
     html:has(.photo-preview[open]) { overflow: hidden; }
 
     .photo-preview {
+        outline: none;
         width: 100%;
         max-width: 100%;
         max-height: 100dvh;
@@ -2108,6 +2109,7 @@ button.btn:active {
     .photo-preview button {
         display: block;
         margin: 0 8px 4px auto;
+        -webkit-tap-highlight-color: transparent;
         width: 44px;
         height: 44px;
         color: white;
@@ -2115,6 +2117,16 @@ button.btn:active {
         line-height: 1;
         border: none;
         background: transparent;
+    }
+
+    .photo-preview button:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+    .photo-preview.keyboard-focus button:focus-visible {
+        outline: 2px solid white;
+        outline-offset: -4px;
     }
 
     .photo-preview img {

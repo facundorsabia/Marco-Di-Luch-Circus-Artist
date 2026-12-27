@@ -231,6 +231,10 @@ const mobileGallery = window.matchMedia('(max-width: 767.98px)');
 const preview = document.querySelector('.photo-preview');
 const previewImage = preview.querySelector('img');
 
+preview.addEventListener("keydown", event => {
+    if (event.key === "Tab") preview.classList.add("keyboard-focus");
+});
+preview.addEventListener("close", () => preview.classList.remove("keyboard-focus"));
 preview.addEventListener('click', () => preview.close());
 mobileGallery.addEventListener('change', () => {
     if (preview.open) preview.close();
